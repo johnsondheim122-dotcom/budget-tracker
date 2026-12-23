@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-v="6"><head><meta charset="utf-8">
+<html lang="en" data-v="7"><head><meta charset="utf-8">
 <title>Budget tracker</title>
 <meta name="description" content="See what's left before your next payday."><meta property="og:type" content="website"><meta property="og:title" content="Budget tracker template"><meta property="og:description" content="See what's left before your next payday. Set it up in a minute."><meta property="og:url" content="https://johnsondheim122-dotcom.github.io/budget-tracker/"><meta property="og:image" content="https://johnsondheim122-dotcom.github.io/budget-tracker/cover.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Budget"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#000000">
@@ -894,7 +894,7 @@ async function start(){
  }catch(e){clearTimeout(slow);document.body.classList.remove('wait');say("Couldn't load. Close this and open it again.")}}
 const okSch=d=>{const n=(v,x)=>Math.min(31,Math.max(1,Math.round(num(v))||x)),f=/^[msbw]$/.test(d?.f||'')?d.f:'m';return{f,d:n(d?.d,1),e:n(d?.e,15),a:/^\d{4}-\d\d-\d\d$/.test(d?.a||'')?d.a:''}};
 const schT=(c=P.sch)=>c.f==='m'?'once a month on the '+ord(c.d):c.f==='s'?'twice a month, on the '+ord(Math.min(c.d,c.e))+' and '+ord(Math.max(c.d,c.e)):c.f==='b'?'every two weeks':'every week';
-const FQ=[['b','Every two weeks'],['s','Twice a month'],['m','Once a month'],['w','Every week']];
+const FQ=[['w','Every week'],['b','Every two weeks'],['s','Twice a month'],['m','Once a month']];
 /* the pay questions, used by setup and by Settings */
 function payQs(box,pre,cls){const c={...P.sch},row=(id,t,i)=>{const l=el('label',cls),x=el('span','',t);l.htmlFor=i.id=pre+id;l.append(x,i);return l},inp=(ty,v)=>{const i=el('input');i.type=ty;if(ty==='text'){i.inputMode='numeric';i.maxLength=2;i.autocomplete='off'}i.value=v;return i};
  const f=el('select');for(const[k,t]of FQ){const o=el('option','',t);o.value=k;f.append(o)}f.value=c.f;const draw2=()=>{while(box.children.length>1)box.lastChild.remove();const k=f.value;if(k==='m')box.append(row('d','Day of the month',inp('text',c.d)));else if(k==='s')box.append(row('d','First payday, day of the month',inp('text',c.d===c.e?1:c.d)),row('e','Second payday',inp('text',c.e)));else{const i=inp('date',c.a&&c.a>day()?c.a:'');i.min=day();box.append(row('a','Your next payday',i))}};
